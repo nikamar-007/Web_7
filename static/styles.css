@@ -1,0 +1,96 @@
+body {
+    font-family: 'Prompt', sans-serif;
+    background: linear-gradient(135deg, #bf0010bd 0%, #ad0017cf 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+main {
+    width: 100%;
+    max-width: 400px;
+}
+
+.calc-container {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 25px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.screen {
+    background: rgba(0, 0, 0, 0.8);
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 20px;
+    min-height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    border: 2px solid rgba(255, 255, 255, 0.1);
+}
+
+.screen span {
+    font-family: 'Orbitron', monospace;
+    font-size: 2rem;
+    color: #00ff40;
+    text-align: right;
+    word-break: break-all;
+    width: 100%;
+}
+.buttons {
+    display: grid;
+    grid-template-columns: 3fr 1fr;
+    gap: 15px;
+}
+.digits {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+.other {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+}
+.key {
+    font-family: 'Prompt', sans-serif;
+    font-size: 1.2rem;
+    font-weight: bold;
+    padding: 15px 10px;
+    border: none;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    backdrop-filter: blur(5px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+.key:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: translateY(-2px);
+}
+.key:active {
+    transform: translateY(0);
+}
+.key.digit {
+    background: rgba(255, 255, 255, 0.15);
+}
+.key.operation {
+    background: rgba(255, 107, 107, 0.3);
+}
+.key.bracket {
+    background: rgba(107, 185, 240, 0.3);
+}
+.key.result {
+    background: rgba(77, 201, 113, 0.4);
+    grid-column: span 2;
+}
+.key.clear {
+    background: rgba(255, 159, 67, 0.4);
+    grid-column: span 2;
+}
