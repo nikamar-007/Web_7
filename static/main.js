@@ -12,7 +12,7 @@ function priority(operation) {
 
 // Проверка, является ли строка str числом.
 function isNumeric(str) {
-    return /^\d+(\.\d+)?$/.test(str);
+    return /^-?\d+(\.\d+)?$/.test(str); // поддеражка отрицальных чисел (добавила) 
 }
 
 // Проверка, является ли строка str цифрой.
@@ -33,7 +33,8 @@ function isOperation(str) {
 function tokenize(str) {
     let tokens = [];
     let lastNumber = '';
-    for (let char of str) {
+    for (let i = 0; i < str.length; i++) {
+        let char = str[i];
         if (isDigit(char) || char == '.') {
             lastNumber += char;
         } else {
@@ -43,7 +44,11 @@ function tokenize(str) {
             }
         } 
         if (isOperation(char) || char == '(' || char == ')') {
-            tokens.push(char);
+            if (char === '-' && (i === 0 || str[i-1] === '(' || isOperation(str[i-1]))) {
+                lastNumber = '-';
+            } else {
+                tokens.push(char);
+            }
         } 
     }
     if (lastNumber.length > 0) {
@@ -131,7 +136,9 @@ function evaluate(str) { /// your code here ///
     }
 
     // В стеке должен остаться один элемент - результат
-    return stack[0];
+    const result = stack[0];
+     // Округляем до двух знаков после запятой
+    return Math.round(result * 100) / 100;
 }
 
 // Функция clickHandler предназначена для обработки 
@@ -158,8 +165,14 @@ function clickHandler(event) { /// your code here ///
     if (target.classList.contains('digit') || 
         target.classList.contains('operation') || 
         target.classList.contains('bracket')) {
-        // Добавляем символ на экран
-        screen.textContent += target.textContent;
+
+        const value = target.textContent;
+        // Проверка на дублирование точек
+        if (value === '.' && screen.textContent.includes('.') && 
+            !screen.textContent.split(/[\+\-\*\/\(\)]/).pop().includes('.')) {
+            return;
+        }
+        screen.textContent += value;
     } 
     else if (target.classList.contains('clear')) {
         // Очищаем экран
@@ -174,11 +187,11 @@ function clickHandler(event) { /// your code here ///
             const rpn = compile(expression);
             // Вычисляем результат
             const result = evaluate(rpn);
-            // Округляем до двух знаков после запятой
-            screen.textContent = Math.round(result * 100) / 100;
+            // Выводим результат с точностью до двух знаков
+            screen.textContent = result;
         } catch (error) {
             // В случае ошибки просто показываем "Error"
-            screen.textContent = 'Error';
+            screen.textContent = 'Ошибка';
         }
     }
 }
