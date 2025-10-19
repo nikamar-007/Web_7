@@ -167,10 +167,12 @@ function clickHandler(event) { /// your code here ///
         target.classList.contains('bracket')) {
 
         const value = target.textContent;
-        // Проверка на дублирование точек
-        if (value === '.' && screen.textContent.includes('.') && 
-            !screen.textContent.split(/[\+\-\*\/\(\)]/).pop().includes('.')) {
-            return;
+       // если нажали ".", проверяем текущую часть числа
+        if (value === '.') {
+            const parts = screen.textContent.split(/[\+\-\*\/\(\)]/); 
+            const last = parts[parts.length - 1]; // текущее число
+            if (last.includes('.')) return; // уже есть точка — не добавляем
+            if (last === '' || last === '-') screen.textContent += '0'; // ставим 0 перед точкой
         }
         screen.textContent += value;
     } 
